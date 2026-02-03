@@ -15,6 +15,7 @@
   2. Remove default margin
 */
 * {
+  font-family: "Stack Sans Headline", sans-serif;
   margin: 0;
 }
 
