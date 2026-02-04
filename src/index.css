@@ -1,4 +1,7 @@
-
+a, a:visited {
+  color: black;
+  text-decoration-style: wavy;
+}
 
 /* -- Josh Comeau's CSS reset --
 
@@ -15,6 +18,8 @@
   2. Remove default margin
 */
 * {
+  --min-padding: 1rem;
+  --min-gap: 2rem;
   font-family: "Stack Sans Headline", sans-serif;
   margin: 0;
 }

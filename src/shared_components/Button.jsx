@@ -1,0 +1,23 @@
+import styled from "styled-components";
+
+export default styled.button`
+  display: flex;
+  align-items: center;
+  gap: calc(var(--min-gap) * 0.25);
+  padding: calc(var(--min-padding) * 0.25) calc(var(--min-padding) * 0.5);
+  background-color: transparent;
+  border: 0;
+  cursor: pointer;
+
+  & > a {
+    pointer-events: none;
+  }
+
+  &:hover {
+    background-color: black;
+  }
+
+  &:hover > * {
+    filter: invert();
+  }
+`;

@@ -1,13 +1,33 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen } from "@testing-library/react";
+import { createMemoryRouter, RouterProvider } from "react-router";
+import routes from "../src/routes";
 
-import App from '../src/App';
+const router = createMemoryRouter(routes);
 
-describe('App', () => {
-  it('renders headline', () => {
-    render(<App title="React" />);
+describe("Navbar", () => {
+  it("renders navbar", async () => {
+    render(<RouterProvider router={router} />);
 
-    screen.debug();
-
-    // check if App components renders headline
+    expect(await screen.findByRole("navigation")).toBeInTheDocument();
   });
+  it("renders links", async () => {
+    render(<RouterProvider router={router} />);
+
+    expect(
+      await screen.findByRole("link", { name: "Home" })
+    ).toBeInTheDocument();
+    expect(
+      await screen.findByRole("link", { name: "Shop" })
+    ).toBeInTheDocument();
+    expect(
+      await screen.findByRole("link", { name: "Cart"})
+    ).toBeInTheDocument();
+  });
+  it("renders cart icon next to link", async () => {
+    render(<RouterProvider router={router} />);
+
+    expect(
+      await screen.findByRole("img", { name: "Cart Icon" })
+    ).toBeInTheDocument();
+  })
 });
