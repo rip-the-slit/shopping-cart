@@ -43,4 +43,14 @@ describe("Navbar", () => {
       await screen.findByRole("heading", { name: "Products in Cart" })
     ).toBeInTheDocument();
   })
+  it("renders error page on none existing page", async () => {
+    const router = createMemoryRouter(routes, {
+      initialEntries: ["/out-of-bounds"],
+    });
+    render(<RouterProvider router={router} />);
+
+    expect(
+      await screen.findByRole("link", { name: "Home" })
+    ).toBeInTheDocument();
+  })
 });
