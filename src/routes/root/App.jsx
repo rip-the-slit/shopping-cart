@@ -1,10 +1,11 @@
 import { useState } from "react";
 import styled from "styled-components";
 import CartButton from "./CartButton";
+import { Outlet } from "react-router";
 
 function App() {
   return (
-    <>
+    <Wrapper>
       <NavWrapper>
         <section>
           <a href="./">Home</a>
@@ -12,9 +13,14 @@ function App() {
         </section>
         <CartButton />
       </NavWrapper>
-    </>
+      <Outlet />
+    </Wrapper>
   );
 }
+
+const Wrapper = styled.section`
+  height: 100vh;
+`;
 
 const NavWrapper = styled.nav`
   display: flex;
