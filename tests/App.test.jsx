@@ -1,6 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import { createMemoryRouter, RouterProvider } from "react-router";
 import routes from "../src/routes";
+import userEvent from "@testing-library/user-event";
 
 const router = createMemoryRouter(routes);
 
@@ -28,6 +29,18 @@ describe("Navbar", () => {
 
     expect(
       await screen.findByRole("img", { name: "Cart Icon" })
+    ).toBeInTheDocument();
+  })
+  it("cart button opens modal", async () => {
+    const user = userEvent.setup()
+    render(<RouterProvider router={router} />);
+
+    const cart = await screen.findByRole("button", { name: "Open Cart" })
+
+    await user.click(cart)
+
+    expect(
+      await screen.findByRole("heading", { name: "Products in Cart" })
     ).toBeInTheDocument();
   })
 });
