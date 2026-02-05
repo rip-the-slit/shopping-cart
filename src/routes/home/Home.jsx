@@ -1,9 +1,10 @@
 import styled from "styled-components"
+import { Link } from "react-router"
 
 export default function Home() {
     return <Wrapper>
         <h1>Find Everything You Need</h1>
-        <a href="./shop">Shop Now</a>
+        <Link to="./shop">Shop Now</Link>
     </Wrapper>
 }
 

@@ -1,15 +1,15 @@
 import { useState } from "react";
 import styled from "styled-components";
 import CartButton from "./CartButton";
-import { Outlet } from "react-router";
+import { Outlet, Link } from "react-router";
 
 function App() {
   return (
     <Wrapper>
       <NavWrapper>
         <section>
-          <a href="./">Home</a>
-          <a href="./">Shop</a>
+          <Link to="./">Home</Link>
+          <Link to="./shop">Shop</Link>
         </section>
         <CartButton />
       </NavWrapper>
