@@ -10,7 +10,7 @@ export default function Error() {
       <h1>Oops!</h1>
       <p>Sorry, an unexpected error has occurred.</p>
       <p>{error.statusText || error.message}</p>
-      <a href="./">Home</a>
+      <a href="/">Home</a>
     </Wrapper>
   );
 }

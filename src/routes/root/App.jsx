@@ -11,8 +11,8 @@ function App() {
     <Wrapper>
       <NavWrapper>
         <section>
-          <Link to="./">Home</Link>
-          <Link to="./shop">Shop</Link>
+          <Link to="/">Home</Link>
+          <Link to="/shop">Shop</Link>
         </section>
         <CartButton />
       </NavWrapper>
