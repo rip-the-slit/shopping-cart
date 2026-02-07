@@ -22,23 +22,33 @@ export default function ProductCard(props) {
   checkProps(schema, props);
   const { mode, product, setQuantity } = props;
 
-  return (
-    <Wrapper>
+  const productInfo = (
+    <>
       <img src={product.image} alt={"Image of " + product.title} />
       <section>
         <h2>{product.title}</h2>
         <p>{product.description}</p>
       </section>
       <p>${product.price}</p>
-    </Wrapper>
+    </>
   );
+
+  if (mode === "shop") {
+    return <ShopWrapper>{productInfo}</ShopWrapper>;
+  } else if (mode === "details") {
+    return (
+      <DetailsWrapper as="article" aria-label="Product Details">
+        {productInfo}
+      </DetailsWrapper>
+    );
+  }
 }
 
-const Wrapper = styled.li`
+const BaseWrapper = styled.li`
   padding: calc(var(--min-padding) * 2);
   display: grid;
-  grid-template-rows: 10rem 1fr max-content;
-  gap: .5rem;
+
+  gap: 0.5rem;
   font-size: 1rem;
   border-radius: var(--round);
   cursor: pointer;
@@ -78,4 +88,15 @@ const Wrapper = styled.li`
     border-radius: 1rem;
     padding: calc(var(--min-padding) * 0.2) calc(var(--min-padding) * 0.5);
   }
+`;
+
+const ShopWrapper = styled(BaseWrapper)`
+  grid-template-rows: 10rem 1fr max-content;
+`;
+
+const DetailsWrapper = styled(BaseWrapper)`
+  grid-template-rows: 20rem max-content max-content;
+  align-self: flex-start;
+  position: sticky;
+  top: 0;
 `;

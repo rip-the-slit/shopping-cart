@@ -2,7 +2,9 @@ import styled from "styled-components";
 import { Link, useOutletContext } from "react-router";
 import z from "zod";
 import checkProps from "../../checkProps";
-import ProductCard, { productSchema } from "../../shared_components/ProductCard";
+import ProductCard, {
+  productSchema,
+} from "../../shared_components/ProductCard";
 
 const schema = z.array(productSchema);
 
@@ -12,18 +14,25 @@ export default function Shop() {
 
   return (
     <Wrapper>
-      <ul aria-label="Product Listing">
-        {!store
-          ? "loading"
-          : store.map((item) => (
-              <ProductCard key={item.id} mode="shop" product={item}/>
+      {!store ? (
+        "loading"
+      ) : (
+        <>
+          <ul aria-label="Product Listing">
+            {store.map((item) => (
+              <ProductCard key={item.id} mode="shop" product={item} />
             ))}
-      </ul>
+          </ul>
+          <ProductCard mode="details" product={store[0]} />
+        </>
+      )}
     </Wrapper>
   );
 }
 
 const Wrapper = styled.main`
+  display: grid;
+  grid-template-columns: 1fr 30rem;
   padding: var(--min-padding);
 
   & > ul {

@@ -21,7 +21,19 @@ describe("Shop", () => {
     for (const item of list) {
       expect(within(item).queryByRole("img")).toBeInTheDocument();
       expect(within(item).queryByRole("heading")).toBeInTheDocument();
-      expect(within(item).queryAllByRole("paragraph")).toHaveLength(2);;
+      expect(within(item).queryAllByRole("paragraph")).toHaveLength(2);
     }
+  });
+  it("renders product details section", async () => {
+    render(<RouterProvider router={router} />);
+
+    const article = await screen.findByRole("article", {
+      name: /Product Details/,
+    });
+
+    expect(article).toBeInTheDocument();
+    expect(within(article).queryByRole("img")).toBeInTheDocument();
+    expect(within(article).queryByRole("heading")).toBeInTheDocument();
+    expect(within(article).queryAllByRole("paragraph")).toHaveLength(2);
   });
 });
