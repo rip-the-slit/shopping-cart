@@ -2,8 +2,11 @@ import { useState } from "react";
 import styled from "styled-components";
 import CartButton from "./CartButton";
 import { Outlet, Link } from "react-router";
+import useProductData from "./useProductData";
 
 function App() {
+  const store = useProductData()
+
   return (
     <Wrapper>
       <NavWrapper>
@@ -13,7 +16,7 @@ function App() {
         </section>
         <CartButton />
       </NavWrapper>
-      <Outlet />
+      <Outlet context={store} />
     </Wrapper>
   );
 }

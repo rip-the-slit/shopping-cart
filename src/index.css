@@ -3,6 +3,12 @@ a, a:visited {
   text-decoration-style: wavy;
 }
 
+ul, ol {
+  list-style-type: none;
+  padding: 0;
+  margin: 0;
+}
+
 /* -- Josh Comeau's CSS reset --
 
 /*
@@ -20,6 +26,11 @@ a, a:visited {
 * {
   --min-padding: 1rem;
   --min-gap: 2rem;
+  --blue: #3b82f6;
+  --gray: #525252;
+  --gray-light: #d4d4d4;
+  --gray-lighter: #f5f5f5;
+  --round: 1rem;
   font-family: "Stack Sans Headline", sans-serif;
   margin: 0;
 }
