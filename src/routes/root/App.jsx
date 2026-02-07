@@ -5,7 +5,7 @@ import { Outlet, Link } from "react-router";
 import useProductData from "./useProductData";
 
 function App() {
-  const store = useProductData()
+  const store = useProductData();
 
   return (
     <Wrapper>
@@ -31,6 +31,11 @@ const NavWrapper = styled.nav`
   align-items: center;
   padding: var(--min-padding);
   gap: calc(var(--min-gap) * 2);
+  & a,
+  & a:visited {
+    color: black;
+    text-decoration: underline wavy black 2px;
+  }
 
   & > section {
     display: flex;

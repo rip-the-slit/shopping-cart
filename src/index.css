@@ -1,6 +1,6 @@
 a, a:visited {
   color: black;
-  text-decoration-style: wavy;
+  text-decoration: none;
 }
 
 ul, ol {
