@@ -36,4 +36,18 @@ describe("Shop", () => {
     expect(within(article).queryByRole("heading")).toBeInTheDocument();
     expect(within(article).queryAllByRole("paragraph")).toHaveLength(2);
   });
+  it("clicking product shows its details", async () => {
+    const user = userEvent.setup()
+    render(<RouterProvider router={router} />);
+
+    const product = (await screen.findAllByRole("listitem"))[2];
+    const productTitle = (within(product).queryByRole("heading")).textContent
+
+    await user.click(product)
+
+    const article = screen.queryByRole("article", {
+      name: /Product Details/,
+    });
+    expect(within(article).queryByRole("heading")).toHaveTextContent(productTitle)
+  })
 });

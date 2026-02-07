@@ -8,6 +8,9 @@ export default [
     path: "/",
     element: <App />,
     errorElement: <RootError />,
-    children: [{ index: true, element: <Home /> }, {path:"/shop", element: <Shop/>}],
+    children: [
+      { index: true, element: <Home /> },
+      { path: "/shop/:selectedId?", element: <Shop />},
+    ],
   },
 ];

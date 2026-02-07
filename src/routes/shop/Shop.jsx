@@ -1,5 +1,5 @@
 import styled from "styled-components";
-import { Link, useOutletContext } from "react-router";
+import { Link, useOutletContext, useParams } from "react-router";
 import z from "zod";
 import checkProps from "../../checkProps";
 import ProductCard, {
@@ -12,6 +12,8 @@ export default function Shop() {
   const store = useOutletContext();
   store && checkProps(schema, store);
 
+  const selectedId = useParams()?.selectedId || 0;
+
   return (
     <Wrapper>
       {!store ? (
@@ -19,11 +21,22 @@ export default function Shop() {
       ) : (
         <>
           <ul aria-label="Product Listing">
-            {store.map((item) => (
-              <ProductCard key={item.id} mode="shop" product={item} />
+            {store.map((item, i) => (
+              <Link to={"/shop/" + i}>
+                <ProductCard
+                  key={item.id}
+                  mode="shop"
+                  product={item}
+                  selected={i == selectedId}
+                />
+              </Link>
             ))}
           </ul>
-          <ProductCard mode="details" product={store[0]} />
+          <ProductCard
+            key="selected"
+            mode="details"
+            product={store[selectedId]}
+          />
         </>
       )}
     </Wrapper>
@@ -33,11 +46,13 @@ export default function Shop() {
 const Wrapper = styled.main`
   display: grid;
   grid-template-columns: 1fr 30rem;
+  gap: var(--min-gap);
   padding: var(--min-padding);
 
   & > ul {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
     grid-auto-rows: min-content;
+    gap: calc(var(--min-gap) * 0.5);
   }
 `;

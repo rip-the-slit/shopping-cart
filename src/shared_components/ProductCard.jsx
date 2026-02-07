@@ -16,11 +16,12 @@ const schema = z.object({
     input: [z.int()],
     output: z.undefined(),
   }),
+  selected: z.optional(z.boolean()),
 });
 
 export default function ProductCard(props) {
   checkProps(schema, props);
-  const { mode, product, setQuantity } = props;
+  const { mode, product, setQuantity, selected } = props;
 
   const productInfo = (
     <>
@@ -34,7 +35,11 @@ export default function ProductCard(props) {
   );
 
   if (mode === "shop") {
-    return <ShopWrapper>{productInfo}</ShopWrapper>;
+    return (
+      <ShopWrapper className={(selected && "selected") || ""}>
+        {productInfo}
+      </ShopWrapper>
+    );
   } else if (mode === "details") {
     return (
       <DetailsWrapper as="article" aria-label="Product Details">
@@ -47,11 +52,16 @@ export default function ProductCard(props) {
 const BaseWrapper = styled.li`
   padding: calc(var(--min-padding) * 2);
   display: grid;
-
   gap: 0.5rem;
-  font-size: 1rem;
+  font-size: .8rem;
   border-radius: var(--round);
   cursor: pointer;
+  box-sizing: border-box;
+  border: 1px solid transparent;
+
+  &.selected {
+    border: 1px solid var(--gray-light);
+  }
 
   &:hover {
     background-color: var(--gray-lighter);
@@ -61,7 +71,6 @@ const BaseWrapper = styled.li`
     justify-self: center;
     max-height: 100%;
     object-fit: contain;
-    aspect-ratio: square;
   }
 
   & h2,
@@ -83,6 +92,7 @@ const BaseWrapper = styled.li`
 
   & > p {
     justify-self: left;
+    font-size: 1rem;
     background: var(--blue);
     color: white;
     border-radius: 1rem;
@@ -99,4 +109,27 @@ const DetailsWrapper = styled(BaseWrapper)`
   align-self: flex-start;
   position: sticky;
   top: 0;
+  font-size: 1rem;
+  box-shadow: var(--shadow);
+  cursor: auto;
+  
+  &:hover {
+    background: initial;
+  }
+
+  & h2 {
+    -webkit-line-clamp: 2;
+  }
+
+  & section p {
+    -webkit-line-clamp: 5;
+  }
+
+  & > p {
+    font-size: 1.5rem;
+    border-radius: calc(var(--round) * 2);
+    position: absolute;
+    top: 18rem;
+    right: calc(var(--min-padding) * 2);
+  }
 `;
