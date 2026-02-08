@@ -1,11 +1,17 @@
 import { useState } from "react";
 import styled from "styled-components";
 import CartButton from "./CartButton";
-import { Outlet, Link } from "react-router";
+import { Outlet, Link, useLoaderData } from "react-router";
 import useProductData from "./useProductData";
+import { getCart } from "../../cart";
+
+export const rootLoader = () => {
+  return getCart();
+};
 
 function App() {
   const store = useProductData();
+  const cart = useLoaderData();
 
   return (
     <Wrapper>
@@ -14,7 +20,9 @@ function App() {
           <Link to="/">Home</Link>
           <Link to="/shop">Shop</Link>
         </section>
-        <CartButton />
+        <CartButton
+          cart={store && cart.map(p => ({...store[p.id], quantity: p.quantity}))}
+        />
       </NavWrapper>
       <Outlet context={store} />
     </Wrapper>

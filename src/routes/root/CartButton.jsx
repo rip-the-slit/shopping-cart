@@ -4,14 +4,14 @@ import CartModal from "./CartModal";
 import Button from "../../shared_components/Button";
 import { useEffect, useState } from "react";
 
-export default function CartButton() {
+export default function CartButton({cart}) {
   return (
     <Wrapper>
       <Button popoverTarget="cart_modal" aria-label="Open Cart">
         <a href="./">Cart</a>
         <img src={basketIcon} alt="Cart Icon" />
       </Button>
-      <CartModal />
+      <CartModal cart={cart} />
     </Wrapper>
   );
 }
