@@ -1,6 +1,17 @@
 import z from "zod";
 import checkProps from "../checkProps";
 import styled from "styled-components";
+import Button from "./Button";
+import { Form, redirect } from "react-router";
+import { addToCart } from "../cart";
+
+export const addAction = async ({request, params}) => {
+  const formData = await request.formData()
+  const {quantity, intent} = Object.fromEntries(formData)
+  addToCart(params.selectedId, q => q + quantity)
+
+  if (intent == "buy") return redirect("/cart")
+}
 
 export const productSchema = z.object({
   image: z.httpUrl(),
@@ -12,16 +23,12 @@ export const productSchema = z.object({
 const schema = z.object({
   mode: z.literal(["shop", "cart", "cartModal", "details"]),
   product: productSchema,
-  setQuantity: z.function({
-    input: [z.int()],
-    output: z.undefined(),
-  }),
   selected: z.optional(z.boolean()),
 });
 
 export default function ProductCard(props) {
   checkProps(schema, props);
-  const { mode, product, setQuantity, selected } = props;
+  const { mode, product, selected } = props;
 
   const productInfo = (
     <>
@@ -44,6 +51,18 @@ export default function ProductCard(props) {
     return (
       <DetailsWrapper as="article" aria-label="Product Details">
         {productInfo}
+        <Form method="post">
+          <input
+            key={product.id + "-spinbutton"}
+            type="number"
+            placeholder="Set Quantity"
+            min="1"
+            name="quantity"
+            required
+          />
+          <Button className="basic" name="intent" value="add">Add to cart</Button>
+          <Button className="important" name="intent" value="buy">Buy now</Button>
+        </Form>
       </DetailsWrapper>
     );
   }
@@ -53,7 +72,7 @@ const BaseWrapper = styled.li`
   padding: calc(var(--min-padding) * 2);
   display: grid;
   gap: 0.5rem;
-  font-size: .8rem;
+  font-size: 0.8rem;
   border-radius: var(--round);
   cursor: pointer;
   box-sizing: border-box;
@@ -98,6 +117,12 @@ const BaseWrapper = styled.li`
     border-radius: 1rem;
     padding: calc(var(--min-padding) * 0.2) calc(var(--min-padding) * 0.5);
   }
+
+  & form {
+    display: flex;
+    gap: calc(var(--min-gap) * 0.5);
+    justify-content: space-between;
+  }
 `;
 
 const ShopWrapper = styled(BaseWrapper)`
@@ -106,13 +131,14 @@ const ShopWrapper = styled(BaseWrapper)`
 
 const DetailsWrapper = styled(BaseWrapper)`
   grid-template-rows: 20rem max-content max-content;
+  gap: calc(var(--min-gap) * 0.5);
   align-self: flex-start;
   position: sticky;
   top: 0;
   font-size: 1rem;
   box-shadow: var(--shadow);
   cursor: auto;
-  
+
   &:hover {
     background: initial;
   }

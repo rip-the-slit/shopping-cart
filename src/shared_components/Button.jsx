@@ -13,11 +13,19 @@ export default styled.button`
     pointer-events: none;
   }
 
-  &:hover {
+  &:hover, &.important {
     background-color: black;
   }
 
   &:hover > * {
     filter: invert();
+  }
+
+  &.basic {
+    border: 1px solid black;
+  }
+
+  &.basic:hover, &.important {
+    color: white;
   }
 `;
