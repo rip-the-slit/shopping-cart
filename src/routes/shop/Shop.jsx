@@ -22,9 +22,8 @@ export default function Shop() {
         <>
           <ul aria-label="Product Listing">
             {store.map((item, i) => (
-              <Link to={"/shop/" + i}>
+              <Link key={item.id + "-shop"} to={"/shop/" + i}>
                 <ProductCard
-                  key={item.id}
                   mode="shop"
                   product={item}
                   selected={i == selectedId}
