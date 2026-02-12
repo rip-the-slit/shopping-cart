@@ -11,7 +11,7 @@ export const getCart = () => {
 
 export const addToCart = (id, callback) => {
   const cart = getCart();
-  const i = cart.findIndex((p) => p.id === id);
+  const i = cart.findIndex((p) => p.id == id);
 
   let product;
   if (i === -1) {

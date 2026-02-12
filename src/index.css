@@ -31,7 +31,7 @@ ul, ol {
   --gray-light: #d4d4d4;
   --gray-lighter: #f5f5f5;
   --round: 1rem;
-  --shadow: 0 0 1rem var(--gray-light);
+  --shadow: 0 0 1rem #5252523f;
   font-family: "Stack Sans Headline", sans-serif;
   margin: 0;
 }

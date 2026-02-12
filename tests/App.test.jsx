@@ -1,11 +1,16 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import { createMemoryRouter, RouterProvider } from "react-router";
 import routes from "../src/routes";
 import userEvent from "@testing-library/user-event";
+import { afterEach, expect } from "vitest";
 
 const router = createMemoryRouter(routes);
 
 describe("Navbar", () => {
+  afterEach(() => {
+    localStorage.clear();
+    vi.restoreAllMocks();
+  });
   it("renders navbar", async () => {
     render(<RouterProvider router={router} />);
 
@@ -21,7 +26,7 @@ describe("Navbar", () => {
       await screen.findByRole("link", { name: "Shop" })
     ).toBeInTheDocument();
     expect(
-      await screen.findByRole("link", { name: "Cart"})
+      await screen.findByRole("link", { name: "Cart" })
     ).toBeInTheDocument();
   });
   it("renders cart icon next to link", async () => {
@@ -30,19 +35,19 @@ describe("Navbar", () => {
     expect(
       await screen.findByRole("img", { name: "Cart Icon" })
     ).toBeInTheDocument();
-  })
+  });
   it("cart button opens modal", async () => {
-    const user = userEvent.setup()
+    const user = userEvent.setup();
     render(<RouterProvider router={router} />);
 
-    const cart = await screen.findByRole("button", { name: "Open Cart" })
+    const cart = await screen.findByRole("button", { name: "Open Cart" });
 
-    await user.click(cart)
+    await user.click(cart);
 
     expect(
       await screen.findByRole("heading", { name: "Products in Cart" })
     ).toBeInTheDocument();
-  })
+  });
   it("renders error page on none existing page", async () => {
     const router = createMemoryRouter(routes, {
       initialEntries: ["/out-of-bounds"],
@@ -52,5 +57,29 @@ describe("Navbar", () => {
     expect(
       await screen.findByRole("link", { name: "Home" })
     ).toBeInTheDocument();
-  })
+  });
+  it("cart modal renders button to remove product from cart", async () => {
+    const user = userEvent.setup();
+
+    const router = createMemoryRouter(routes, {initialEntries: ["/shop"]});
+    render(<RouterProvider router={router} />);
+
+    const details = await screen.findByRole("article", {name: "Product Details"})
+    const quantityInput = within(details).queryByRole("spinbutton")
+    const addButton = within(details).queryByRole("button", {name: /Add to cart/})
+    const cart = screen.queryByRole("button", {name: /Open Cart/})
+
+    await user.type(quantityInput, "3")
+    await user.click(addButton)
+    await user.click(cart)
+
+    const modal = (screen.queryByRole("heading", { name: "Products in Cart" })).parentElement
+    const removeButton = screen.queryByRole("button", {name: /Remove Product/})
+
+    expect(within(modal).queryByRole("list")).toContainElement(removeButton)
+
+    await user.click(removeButton)
+
+    expect(removeButton).not.toBeInTheDocument()
+  });
 });

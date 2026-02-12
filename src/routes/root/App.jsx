@@ -3,7 +3,14 @@ import styled from "styled-components";
 import CartButton from "./CartButton";
 import { Outlet, Link, useLoaderData } from "react-router";
 import useProductData from "./useProductData";
-import { getCart } from "../../cart";
+import { addToCart, getCart } from "../../cart";
+
+export const rootAction = async ({ request }) => {
+  const formData = await request.formData();
+  const { quantity, id } = Object.fromEntries(formData);
+  debugger;
+  addToCart(id || 0, (q) => quantity || 0);
+};
 
 export const rootLoader = () => {
   return getCart();
@@ -21,7 +28,14 @@ function App() {
           <Link to="/shop">Shop</Link>
         </section>
         <CartButton
-          cart={store && cart.map(p => ({...store[p.id], quantity: p.quantity}))}
+          cart={
+            store &&
+            cart.map((p) => ({
+              ...store[p.id],
+              quantity: Number(p.quantity),
+              arrId: Number(p.id),
+            }))
+          }
         />
       </NavWrapper>
       <Outlet context={store} />

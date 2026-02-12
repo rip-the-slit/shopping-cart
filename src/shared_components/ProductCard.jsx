@@ -2,22 +2,24 @@ import z from "zod";
 import checkProps from "../checkProps";
 import styled from "styled-components";
 import Button from "./Button";
-import { Form, redirect } from "react-router";
+import { Form, redirect, useFetcher } from "react-router";
 import { addToCart } from "../cart";
 
-export const addAction = async ({request, params}) => {
-  const formData = await request.formData()
-  const {quantity, intent} = Object.fromEntries(formData)
-  addToCart(params.selectedId, q => q + quantity)
+export const addAction = async ({ request, params }) => {
+  const formData = await request.formData();
+  const { quantity, intent } = Object.fromEntries(formData);
+  addToCart(params.selectedId || 0, (q) => q + quantity);
 
-  if (intent == "buy") return redirect("/cart")
-}
+  if (intent == "buy") return redirect("/cart");
+};
 
 export const productSchema = z.object({
   image: z.httpUrl(),
   title: z.string(),
   description: z.string(),
-  price: z.float32(),
+  price: z.number(),
+  quantity: z.optional(z.number().gte(1)),
+  arrId: z.optional(z.number()),
 });
 
 const schema = z.object({
@@ -29,6 +31,7 @@ const schema = z.object({
 export default function ProductCard(props) {
   checkProps(schema, props);
   const { mode, product, selected } = props;
+  const fetcher = useFetcher();
 
   const productInfo = (
     <>
@@ -60,10 +63,26 @@ export default function ProductCard(props) {
             name="quantity"
             required
           />
-          <Button className="basic" name="intent" value="add">Add to cart</Button>
-          <Button className="important" name="intent" value="buy">Buy now</Button>
+          <Button className="basic" name="intent" value="add">
+            Add to cart
+          </Button>
+          <Button className="important" name="intent" value="buy">
+            Buy now
+          </Button>
         </Form>
       </DetailsWrapper>
+    );
+  } else if (mode === "cartModal") {
+    return (
+      <CartModalWrapper>
+        {productInfo}
+        <strong>{"Qt: " + Number(product.quantity)}</strong>
+        <fetcher.Form method="post">
+          <Button aria-label="Remove Product" name="id" value={product.arrId}>
+            -
+          </Button>
+        </fetcher.Form>
+      </CartModalWrapper>
     );
   }
 }
@@ -157,5 +176,15 @@ const DetailsWrapper = styled(BaseWrapper)`
     position: absolute;
     top: 18rem;
     right: calc(var(--min-padding) * 2);
+  }
+`;
+
+const CartModalWrapper = styled(BaseWrapper)`
+  padding: calc(var(--min-padding) * 0.5);
+  grid-template-columns: 5rem 10rem repeat(3, 1fr);
+  align-items: center;
+
+  & img {
+    max-width: 80%;
   }
 `;

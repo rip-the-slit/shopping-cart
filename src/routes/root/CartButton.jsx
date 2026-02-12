@@ -11,7 +11,7 @@ export default function CartButton({cart}) {
         <a href="./">Cart</a>
         <img src={basketIcon} alt="Cart Icon" />
       </Button>
-      <CartModal cart={cart} />
+      {cart && <CartModal cart={cart} />}
     </Wrapper>
   );
 }
