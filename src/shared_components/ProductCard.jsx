@@ -8,7 +8,7 @@ import { addToCart } from "../cart";
 export const addAction = async ({ request, params }) => {
   const formData = await request.formData();
   const { quantity, intent } = Object.fromEntries(formData);
-  addToCart(params.selectedId || 0, (q) => q + quantity);
+  addToCart(params.selectedId || 0, (q) => +q + +quantity);
 
   if (intent == "buy") return redirect("/cart");
 };

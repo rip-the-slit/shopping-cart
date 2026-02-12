@@ -82,4 +82,29 @@ describe("Navbar", () => {
 
     expect(removeButton).not.toBeInTheDocument()
   });
+  it("cart adds product quantity correctly", async () => {
+    const user = userEvent.setup();
+
+    const router = createMemoryRouter(routes, {initialEntries: ["/shop"]});
+    render(<RouterProvider router={router} />);
+
+    const details = await screen.findByRole("article", {name: "Product Details"})
+    const quantityInput = within(details).queryByRole("spinbutton")
+    const addButton = within(details).queryByRole("button", {name: /Add to cart/})
+    const cart = screen.queryByRole("button", {name: /Open Cart/})
+
+    await user.type(quantityInput, "3")
+    await user.click(addButton)
+    await user.click(cart)
+
+    const modal = (screen.queryByRole("heading", { name: "Products in Cart" })).parentElement
+    
+    expect(within(modal).queryByText(/3/)).toBeInTheDocument()
+
+    await user.type(quantityInput, "3")
+    await user.click(addButton)
+    await user.click(cart)
+
+    expect(within(modal).queryByText(/6/)).toBeInTheDocument()
+  });
 });
