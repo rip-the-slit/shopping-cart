@@ -1,3 +1,4 @@
+import Cart from "./routes/cart/Cart";
 import Home from "./routes/home/Home";
 import App, { rootAction, rootLoader } from "./routes/root/App";
 import RootError from "./routes/root/Error";
@@ -14,6 +15,7 @@ export default [
     children: [
       { index: true, element: <Home /> },
       { path: "/shop/:selectedId?", element: <Shop />, action: addAction },
+      {path: "/cart", element: <Cart/>}
     ],
   },
 ];

@@ -4,6 +4,7 @@ import styled from "styled-components";
 import Button from "./Button";
 import { Form, redirect, useFetcher } from "react-router";
 import { addToCart } from "../cart";
+import deleteIcon from "../assets/delete.svg";
 
 export const addAction = async ({ request, params }) => {
   const formData = await request.formData();
@@ -40,20 +41,30 @@ export default function ProductCard(props) {
         <h2>{product.title}</h2>
         <p>{product.description}</p>
       </section>
-      <p>${product.price}</p>
     </>
+  );
+  const price = <p className="price">${product.price}</p>;
+  const quantity = <strong>{"Qt: " + Number(product.quantity)}</strong>;
+  const deleteButton = (
+    <fetcher.Form method="post">
+      <Button aria-label="Remove Product" name="id" value={product.arrId}>
+        <img src={deleteIcon} alt="Remove Icon" />
+      </Button>
+    </fetcher.Form>
   );
 
   if (mode === "shop") {
     return (
       <ShopWrapper className={(selected && "selected") || ""}>
         {productInfo}
+        {price}
       </ShopWrapper>
     );
   } else if (mode === "details") {
     return (
       <DetailsWrapper as="article" aria-label="Product Details">
         {productInfo}
+        {price}
         <Form method="post">
           <input
             key={product.id + "-spinbutton"}
@@ -76,13 +87,21 @@ export default function ProductCard(props) {
     return (
       <CartModalWrapper>
         {productInfo}
-        <strong>{"Qt: " + Number(product.quantity)}</strong>
-        <fetcher.Form method="post">
-          <Button aria-label="Remove Product" name="id" value={product.arrId}>
-            -
-          </Button>
-        </fetcher.Form>
+        <section>
+          {price}
+          {quantity}
+        </section>
+        {deleteButton}
       </CartModalWrapper>
+    );
+  } else if (mode === "cart") {
+    return (
+      <CartWrapper>
+        {productInfo}
+        {price}
+        {quantity}
+        {deleteButton}
+      </CartWrapper>
     );
   }
 }
@@ -128,7 +147,7 @@ const BaseWrapper = styled.li`
     word-break: break-word;
   }
 
-  & > p {
+  & .price {
     justify-self: left;
     font-size: 1rem;
     background: var(--blue);
@@ -170,7 +189,7 @@ const DetailsWrapper = styled(BaseWrapper)`
     -webkit-line-clamp: 5;
   }
 
-  & > p {
+  & .price {
     font-size: 1.5rem;
     border-radius: calc(var(--round) * 2);
     position: absolute;
@@ -181,10 +200,29 @@ const DetailsWrapper = styled(BaseWrapper)`
 
 const CartModalWrapper = styled(BaseWrapper)`
   padding: calc(var(--min-padding) * 0.5);
-  grid-template-columns: 5rem 10rem repeat(3, 1fr);
+  grid-template-columns: 5rem 1fr max-content 3rem;
+  grid-template-rows: 4rem;
+  font-size: 0.7rem;
   align-items: center;
+  cursor: auto;
+
+  & strong,
+  & .price {
+    text-align: center;
+    font-size: 0.8rem;
+  }
 
   & img {
     max-width: 80%;
   }
+
+  & section p {
+    -webkit-line-clamp: 2;
+  }
+`;
+
+const CartWrapper = styled(CartModalWrapper)`
+  grid-template-columns: 10rem 1fr repeat(2, max-content) 3rem;
+  grid-template-rows: 8rem;
+  font-size: 0.8rem;
 `;

@@ -4,6 +4,8 @@ import ProductCard, {
   productSchema,
 } from "../../shared_components/ProductCard";
 import checkProps from "../../checkProps";
+import Button from "../../shared_components/Button";
+import { Link } from "react-router";
 
 const schema = z.object({
   cart: z.array(z.optional(productSchema)),
@@ -25,6 +27,7 @@ export default function CartModal(props) {
               <ProductCard key={p.id + "-modal"} mode="cartModal" product={p} />
             ))}
       </ul>
+      {cart?.length ? <Link to="/cart"><Button className="important">Buy now</Button></Link> : ""}
     </Modal>
   );
 }

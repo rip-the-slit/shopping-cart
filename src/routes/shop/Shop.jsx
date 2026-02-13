@@ -9,7 +9,7 @@ import ProductCard, {
 const schema = z.array(productSchema);
 
 export default function Shop() {
-  const store = useOutletContext();
+  const {store} = useOutletContext();
   store && checkProps(schema, store);
 
   const selectedId = useParams()?.selectedId || 0;
@@ -42,7 +42,7 @@ export default function Shop() {
   );
 }
 
-const Wrapper = styled.main`
+export const Wrapper = styled.main`
   display: grid;
   grid-template-columns: 1fr 30rem;
   gap: var(--min-gap);

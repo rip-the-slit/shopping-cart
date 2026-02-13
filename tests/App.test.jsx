@@ -107,4 +107,26 @@ describe("Navbar", () => {
 
     expect(within(modal).queryByText(/6/)).toBeInTheDocument()
   });
+  it("cart modal renders button to go to cart page", async () => {
+    const user = userEvent.setup();
+    const router = createMemoryRouter(routes, {initialEntries: ["/shop"]});
+    render(<RouterProvider router={router} />);
+
+    const cart = screen.queryByRole("button", {name: /Open Cart/})
+    await user.click(cart)
+
+    const modal = (await screen.findByRole("heading", { name: "Products in Cart" })).parentElement
+    
+    expect(within(modal).queryByRole("button", {name: "Buy now"})).not.toBeInTheDocument()
+
+    const details = await screen.findByRole("article", {name: "Product Details"})
+    const quantityInput = within(details).queryByRole("spinbutton")
+    const addButton = within(details).queryByRole("button", {name: /Add to cart/})
+
+    await user.type(quantityInput, "3")
+    await user.click(addButton)
+    await user.click(cart)
+
+    expect(within(modal).queryByRole("button", {name: "Buy now"})).toBeInTheDocument()
+  })
 });

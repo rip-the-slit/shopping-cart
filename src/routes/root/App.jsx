@@ -18,7 +18,12 @@ export const rootLoader = () => {
 
 function App() {
   const store = useProductData();
-  const cart = useLoaderData();
+  let cart = useLoaderData();
+  cart = store && cart.map((p) => ({
+    ...store[p.id],
+    quantity: Number(p.quantity),
+    arrId: Number(p.id),
+  }))
 
   return (
     <Wrapper>
@@ -29,16 +34,11 @@ function App() {
         </section>
         <CartButton
           cart={
-            store &&
-            cart.map((p) => ({
-              ...store[p.id],
-              quantity: Number(p.quantity),
-              arrId: Number(p.id),
-            }))
+            cart
           }
         />
       </NavWrapper>
-      <Outlet context={store} />
+      <Outlet context={{store, cart}} />
     </Wrapper>
   );
 }
