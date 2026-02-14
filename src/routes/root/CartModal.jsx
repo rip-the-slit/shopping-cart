@@ -27,7 +27,20 @@ export default function CartModal(props) {
               <ProductCard key={p.id + "-modal"} mode="cartModal" product={p} />
             ))}
       </ul>
-      {cart?.length ? <Link to="/cart"><Button className="important">Buy now</Button></Link> : ""}
+      {cart?.length ? (
+        <Link to="/cart">
+          <Button
+            onClick={(e) => {
+              // e.target.parentElement.parentElement.hidePopover();
+            }}
+            className="important"
+          >
+            Buy now
+          </Button>
+        </Link>
+      ) : (
+        ""
+      )}
     </Modal>
   );
 }

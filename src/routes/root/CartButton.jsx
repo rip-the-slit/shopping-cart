@@ -7,7 +7,7 @@ import { useEffect, useState } from "react";
 export default function CartButton({cart}) {
   return (
     <Wrapper>
-      <Button popoverTarget="cart_modal" aria-label="Open Cart">
+      <Button className="basic" popoverTarget="cart_modal" aria-label="Open Cart">
         <a href="./">Cart</a>
         <img src={basketIcon} alt="Cart Icon" />
       </Button>

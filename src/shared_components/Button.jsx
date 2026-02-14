@@ -13,11 +13,11 @@ export default styled.button`
     pointer-events: none;
   }
 
-  &:hover, &.important {
+  &.basic:hover, &.important {
     background-color: black;
   }
 
-  &:hover > * {
+  &.basic:hover > * {
     filter: invert();
   }
 
