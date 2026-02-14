@@ -202,13 +202,13 @@ const CartModalWrapper = styled(BaseWrapper)`
   padding: calc(var(--min-padding) * 0.5);
   grid-template-columns: 5rem 1fr max-content 3rem;
   grid-template-rows: 4rem;
+  gap: calc(var(--min-gap) * 0.2);
   font-size: 0.7rem;
   align-items: center;
   cursor: auto;
 
   & strong,
   & .price {
-    text-align: center;
     font-size: 0.8rem;
   }
 
@@ -222,7 +222,18 @@ const CartModalWrapper = styled(BaseWrapper)`
 `;
 
 const CartWrapper = styled(CartModalWrapper)`
+  padding: calc(var(--min-padding));
   grid-template-columns: 10rem 1fr repeat(2, max-content) 3rem;
   grid-template-rows: 8rem;
   font-size: 0.8rem;
+  max-width: 60rem;
+
+  & strong,
+  & .price {
+    font-size: 1rem;
+  }
+
+  & section p {
+    -webkit-line-clamp: 3;
+  }
 `;

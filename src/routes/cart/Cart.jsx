@@ -18,6 +18,7 @@ export default function Cart() {
       {!cart ? (
         "loading..."
       ) : (
+        !cart.length ? "Your cart is empty" :
         <ul aria-label="Cart Product Listing">
           {cart.map((item, i) => (
             <ProductCard
