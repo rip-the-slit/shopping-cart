@@ -36,6 +36,13 @@ ul, ol {
   margin: 0;
 }
 
+@media (max-width: 800px) {
+  * {
+    --min-padding: 0.5rem;
+    --min-gap: 1rem;
+  }
+}
+
 /*
   3. Allow percentage-based heights in the application
 */

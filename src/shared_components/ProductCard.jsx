@@ -103,7 +103,7 @@ export default function ProductCard(props) {
           <input
             onChange={(e) => {
               const form = e.target.parentElement;
-              const button = form.querySelector("button")
+              const button = form.querySelector("button");
               button.form.requestSubmit(button);
             }}
             key={product.id + "-spinbutton"}
@@ -184,6 +184,7 @@ const ShopWrapper = styled(BaseWrapper)`
 `;
 
 const DetailsWrapper = styled(BaseWrapper)`
+  background-color: white;
   grid-template-rows: 20rem max-content max-content;
   gap: calc(var(--min-gap) * 0.5);
   align-self: flex-start;
@@ -196,7 +197,7 @@ const DetailsWrapper = styled(BaseWrapper)`
   cursor: auto;
 
   &:hover {
-    background: initial;
+    background: white;
   }
 
   & h2 {
@@ -213,6 +214,53 @@ const DetailsWrapper = styled(BaseWrapper)`
     position: absolute;
     top: 18rem;
     right: calc(var(--min-padding) * 2);
+  }
+
+  @media (max-width: 800px) {
+    & {
+      position: fixed;
+      inset: unset;
+      bottom: var(--min-padding);
+      font-size: 0.8rem;
+
+      grid-template-columns: 5rem 1fr;
+      grid-template-rows: 6rem 2rem;
+      align-content: center;
+    }
+
+    & section {
+      grid-column: 2;
+    }
+
+    & form {
+      width: 100%;
+      grid-row: 2;
+      grid-column: 1 / 3;
+    }
+
+    & form > * {
+      flex-grow: 1;
+    }
+
+    & form > input {
+      min-width: 5ch;
+      flex-grow: 2;
+    }
+
+    & h2 {
+      -webkit-line-clamp: 1;
+    }
+
+    & section p {
+      -webkit-line-clamp: 3;
+    }
+
+    & .price {
+    font-size: 0.8rem;
+    border-radius: calc(var(--round));
+    top: 5rem;
+    left: calc(var(--min-padding) * 2);
+  }
   }
 `;
 
@@ -240,8 +288,8 @@ const CartModalWrapper = styled(BaseWrapper)`
 `;
 
 const CartWrapper = styled(CartModalWrapper)`
-  padding: calc(var(--min-padding));
-  grid-template-columns: 10rem 1fr repeat(2, max-content) 3rem;
+  padding: calc(var(--min-padding) * 0.5);
+  grid-template-columns: 5rem 1fr repeat(2, max-content) 3rem;
   grid-template-rows: 8rem;
   font-size: 0.8rem;
   max-width: 60rem;
@@ -253,5 +301,9 @@ const CartWrapper = styled(CartModalWrapper)`
 
   & section p {
     -webkit-line-clamp: 3;
+  }
+
+  & input {
+    width: 5ch;
   }
 `;

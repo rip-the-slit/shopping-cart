@@ -27,7 +27,8 @@ export default function OrderBreakdown() {
         <li key="total">
           <h2>Total: </h2>
           <strong>
-            ${cart
+            $
+            {cart
               .reduce((acc, item) => acc + item.price * item.quantity, 0)
               .toFixed(2)}
           </strong>
@@ -55,6 +56,7 @@ const Wrapper = styled.article`
   padding: calc(var(--min-padding) * 2);
   box-shadow: var(--shadow);
   font-size: 1rem;
+  background-color: white;
 
   & h1 {
     font-size: 2rem;
@@ -99,5 +101,16 @@ const Wrapper = styled.article`
 
   & ul > li:last-child > * {
     font-size: 1.3rem;
+  }
+
+  @media (max-width: 800px) {
+    & {
+      position: fixed;
+      inset: unset;
+      bottom: var(--min-padding);
+      font-size: 0.8rem;
+      width: 100%;
+      max-height: 15rem;
+    }
   }
 `;
