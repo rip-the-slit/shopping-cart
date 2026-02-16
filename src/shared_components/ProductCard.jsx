@@ -99,7 +99,23 @@ export default function ProductCard(props) {
       <CartWrapper>
         {productInfo}
         {price}
-        {quantity}
+        <Form method="post">
+          <input
+            onChange={(e) => {
+              const form = e.target.parentElement;
+              const button = form.querySelector("button")
+              button.form.requestSubmit(button);
+            }}
+            key={product.id + "-spinbutton"}
+            type="number"
+            placeholder="Set Quantity"
+            min="1"
+            name="quantity"
+            defaultValue={product.quantity}
+            required
+          />
+          <button hidden name="id" value={product.arrId}></button>
+        </Form>
         {deleteButton}
       </CartWrapper>
     );

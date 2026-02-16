@@ -104,4 +104,15 @@ describe("Cart page", () => {
       await within(modal).findByText("There's nothing here...")
     ).toBeInTheDocument();
   });
+  it("renders input to modify quantity", async () => {
+    const {user} = await fillCart()
+
+    const quantityInput = (await screen.findAllByRole("spinbutton"))[0]
+    expect(quantityInput).toHaveValue(2)
+
+    await user.clear(quantityInput)
+    await user.type(quantityInput, "4")
+
+    expect(quantityInput).toHaveValue(4)
+  })
 });
