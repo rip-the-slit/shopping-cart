@@ -58,6 +58,10 @@ const NavWrapper = styled.nav`
   align-items: center;
   padding: var(--min-padding);
   gap: calc(var(--min-gap) * 2);
+  background: linear-gradient(white 20%, transparent);
+  position: fixed;
+  top: 0;
+
   & a,
   & a:visited {
     color: black;

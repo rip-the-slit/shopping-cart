@@ -39,6 +39,7 @@ export default function Cart() {
 
 const Wrapper = styled(ShopWrapper)`
  & > ul {
+  padding-top: 3rem;
   display: flex;
   flex-direction: column;
  }

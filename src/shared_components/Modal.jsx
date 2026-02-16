@@ -5,7 +5,7 @@ export default styled.section`
   align-items: center;
   gap: calc(var(--min-gap) * 0.5);
   border: 0;
-  padding: var(--min-padding);
+  padding-block: var(--min-padding);
   border-radius: var(--round);
   box-shadow: var(--shadow);
   background-color: var(--gray-lighter);
@@ -16,10 +16,15 @@ export default styled.section`
     text-align: center;
   }
 
+  & > ul {
+    max-height: 20rem;
+    overflow-y: auto;
+  }
+
   &:popover-open {
     display: flex;
     inset: unset;
     top: 4rem;
-    right: calc(var(--min-padding) + 1rem);
+    left: calc(var(--min-padding) + 1rem);
   }
 `;
