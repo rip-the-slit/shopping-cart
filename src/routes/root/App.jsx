@@ -1,14 +1,19 @@
 import { useState } from "react";
 import styled from "styled-components";
 import CartButton from "./CartButton";
-import { Outlet, Link, useLoaderData } from "react-router";
+import { Outlet, Link, useLoaderData, redirect } from "react-router";
 import useProductData from "./useProductData";
 import { addToCart, getCart } from "../../cart";
 
 export const rootAction = async ({ request }) => {
   const formData = await request.formData();
   const { quantity, id } = Object.fromEntries(formData);
-  debugger;
+
+  if (+id === -1) {
+    localStorage.clear()
+    return redirect("/shop")
+  }
+
   addToCart(id || 0, (q) => quantity || 0);
 };
 

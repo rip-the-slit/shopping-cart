@@ -15,7 +15,7 @@ export default [
     children: [
       { index: true, element: <Home /> },
       { path: "/shop/:selectedId?", element: <Shop />, action: addAction },
-      {path: "/cart", element: <Cart/>}
+      { path: "/cart", element: <Cart />, action: rootAction },
     ],
   },
 ];
