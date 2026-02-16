@@ -48,7 +48,9 @@ const Wrapper = styled.article`
   gap: var(--min-gap);
   align-self: flex-start;
   position: sticky;
-  top: 0;
+  top: var(--min-padding);
+  max-height: calc(100vh - (var(--min-padding) * 2));
+  overflow-y: auto;
   border-radius: var(--round);
   padding: calc(var(--min-padding) * 2);
   box-shadow: var(--shadow);

@@ -32,7 +32,7 @@ export default function Shop() {
             ))}
           </ul>
           <ProductCard
-            key="selected"
+            key={selectedId + "-selected"}
             mode="details"
             product={store[selectedId]}
           />

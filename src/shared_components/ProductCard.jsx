@@ -188,7 +188,9 @@ const DetailsWrapper = styled(BaseWrapper)`
   gap: calc(var(--min-gap) * 0.5);
   align-self: flex-start;
   position: sticky;
-  top: 0;
+  top: var(--min-padding);
+  max-height: calc(100vh - (var(--min-padding) * 2));
+  overflow-y: auto;
   font-size: 1rem;
   box-shadow: var(--shadow);
   cursor: auto;
