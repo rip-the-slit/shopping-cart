@@ -31,7 +31,8 @@ export default function CartModal(props) {
         <Link to="/cart">
           <Button
             onClick={(e) => {
-              // e.target.parentElement.parentElement.hidePopover();
+              const popover = e.target.parentElement.parentElement
+              if (popover.hidePopover) popover.hidePopover()
             }}
             className="important"
           >

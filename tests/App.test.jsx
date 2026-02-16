@@ -146,6 +146,6 @@ describe("Navbar", () => {
     await user.type(quantityInput, "3")
     await user.click(addButton)
 
-    expect(cartBadge.textContent).toBe("1")
+    expect(await within(cart).findByText("1")).toBeInTheDocument()
   })
 });
