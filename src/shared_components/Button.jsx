@@ -17,7 +17,7 @@ export default styled.button`
     background-color: black;
   }
 
-  &.basic:hover > * {
+  &.basic:hover > :not(.badge) {
     filter: invert();
   }
 

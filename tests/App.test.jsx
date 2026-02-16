@@ -80,7 +80,7 @@ describe("Navbar", () => {
 
     await user.click(removeButton)
 
-    expect(removeButton).not.toBeInTheDocument()
+    expect(await within(modal).findByText("There's nothing here...")).toBeInTheDocument()
   });
   it("cart adds product quantity correctly", async () => {
     const user = userEvent.setup();
@@ -128,5 +128,24 @@ describe("Navbar", () => {
     await user.click(cart)
 
     expect(within(modal).queryByRole("button", {name: "Buy now"})).toBeInTheDocument()
+  })
+  it("cart button renders indicator of amount of product in cart", async () => {
+    const user = userEvent.setup();
+    const router = createMemoryRouter(routes, {initialEntries: ["/shop"]});
+    render(<RouterProvider router={router} />);
+
+    const cart = await screen.findByRole("button", {name: /Open Cart/})
+    const cartBadge = within(cart).getByRole("paragraph")
+
+    expect(cartBadge.textContent).toBe("0")
+
+    const details = await screen.findByRole("article", {name: "Product Details"})
+    const quantityInput = within(details).queryByRole("spinbutton")
+    const addButton = within(details).queryByRole("button", {name: /Add to cart/})
+
+    await user.type(quantityInput, "3")
+    await user.click(addButton)
+
+    expect(cartBadge.textContent).toBe("1")
   })
 });
